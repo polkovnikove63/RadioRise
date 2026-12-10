@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- USE_EXACT_ALARM: alarm-clock приложения, выдаётся автоматически на API 33+
+         (SCHEDULE_EXACT_ALARM оставлен для обратной совместимости API 31-32). -->
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Погода на «Будильниках»: только COARSE, runtime-запрос не на старте,
+         при отказе карточка скрывается. Уточнение ТЗ (раздел 10) от 2026-12. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Запрещены по ТЗ (раздел 10): storage, fine location, microphone, contacts, camera,
+         notification listener, SYSTEM_ALERT_WINDOW, DND access. -->
+
+    <application
+        android:name=".RadioRiseApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RadioRise"
+        tools:targetApi="36">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Экран звонка над локскрином: показывается full-screen intent'ом уведомления
+             будильника, включает экран (turnScreenOn) и виден при заблокированном ключе
+             (showWhenLocked). Не exported — запускается только из приложения. -->
+        <activity
+            android:name=".ui.ringing.AlarmActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:taskAffinity=""
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode" />
+
+        <!-- Доставка события будильника: explicit, не exported. -->
+        <receiver
+            android:name=".alarm.receiver.AlarmReceiver"
+            android:exported="false"
+            android:directBootAware="true" />
+
+        <!-- Системные события: только reconcile будущих событий (раздел 7.5). -->
+        <receiver
+            android:name=".alarm.receiver.SystemEventReceiver"
+            android:exported="false"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.USER_UNLOCKED" />
+                <!-- Отзыв/возврат SCHEDULE_EXACT_ALARM (API 31-32): система удаляет
+                     setAlarmClock-будильники; повторная выдача восстанавливается
+                     только этим broadcast — reconcile перерегистрирует всё. -->
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Действия stop/snooze из уведомления: explicit по sessionId/commandId. -->
+        <receiver
+            android:name=".alarm.receiver.AlarmActionReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".alarm.playback.AlarmPlaybackService"
+            android:exported="false"
+            android:directBootAware="true"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- exported=true: системные media controls / Bluetooth / Auto подключаются
+             к MediaSessionService. Доступ к сессии ограничивает MediaSession callback. -->
+        <service
+            android:name=".radio.playback.NormalRadioService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

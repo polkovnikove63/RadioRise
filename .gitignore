@@ -1,0 +1,25 @@
+# Build
+/.gradle/
+/build/
+/app/build/
+/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+.cxx/
+.kotlin/
+.idea/
+*.iml
+.DS_Store
+hs_err_pid*.log
+replay_pid*.log
+
+# Release signing (never commit secrets / private key)
+/app/keystore.properties
+/app/release.jks
+/app/*.jks
+/app/*.keystore
+
+# Screenshots / local captures
+/radiorise_screens*/

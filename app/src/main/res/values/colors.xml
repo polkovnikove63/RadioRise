@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AMOLED / AOD токены (синхрон с Theme.kt). -->
+    <color name="dark_background">#000000</color>
+    <color name="dark_surface">#000000</color>
+    <color name="dark_surface_variant">#1A1C1E</color>
+    <color name="dark_on_background">#F2F4F7</color>
+    <color name="dark_on_surface_variant">#A8B0BA</color>
+    <color name="dark_primary">#FFC27A</color>
+    <color name="dark_on_primary">#1A1208</color>
+    <color name="dark_outline">#5C6570</color>
+    <color name="dark_success">#84D7A7</color>
+    <color name="dark_error">#FFB4AB</color>
+
+    <color name="light_background">#F6F7FB</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_surface_variant">#E9EDF3</color>
+    <color name="light_on_background">#17212E</color>
+    <color name="light_on_surface_variant">#536174</color>
+    <color name="light_primary">#875000</color>
+    <color name="light_on_primary">#FFFFFF</color>
+    <color name="light_outline">#778394</color>
+    <color name="light_success">#176A41</color>
+    <color name="light_error">#B3261E</color>
+</resources>

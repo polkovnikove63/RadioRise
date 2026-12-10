@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Раздел 10: расписание, события и сессии НЕ восстанавливаются из backup,
+     чтобы на новом устройстве не возникали неожиданные звонки. -->
+<full-backup-content>
+    <exclude domain="database" path="radiorise_de.db" />
+    <exclude domain="database" path="radiorise_de.db-wal" />
+    <exclude domain="database" path="radiorise_de.db-shm" />
+    <exclude domain="database" path="radiorise_ce.db" />
+    <exclude domain="sharedpref" path="." />
+</full-backup-content>

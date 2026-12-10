@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RadioRise</string>
+
+    <!-- 4.1 Главный экран -->
+    <string name="next_wake_up">СЛЕДУЮЩЕЕ ПРОБУЖДЕНИЕ</string>
+    <string name="no_active_alarms">Нет активных будильников</string>
+    <string name="needs_check">Требуется проверка</string>
+    <string name="alarm_scheduled">Будильник запланирован</string>
+    <string name="my_alarms">Мои будильники</string>
+    <string name="create_alarm">Создать будильник</string>
+    <string name="tab_alarms">Будильники</string>
+    <string name="tab_radio">Радио</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="empty_alarms_title">Пока нет будильников</string>
+    <string name="empty_alarms_subtitle">Выбери время и радио для своего утра</string>
+    <string name="duplicate">Дублировать</string>
+    <string name="delete">Удалить</string>
+    <string name="delete_alarm_confirm">Удалить этот будильник?</string>
+    <string name="alarm_on">Включить будильник</string>
+    <string name="alarm_off">Выключить будильник</string>
+    <string name="tomorrow">Завтра</string>
+    <string name="once">Один раз</string>
+    <string name="every_day">Каждый день</string>
+    <string name="weekdays">Будни</string>
+
+    <!-- Разрешения / готовность -->
+    <string name="perm_exact_title">Доступ к точным будильникам</string>
+    <string name="perm_exact_body">Без него будильник может сработать с опозданием</string>
+    <string name="perm_notifications_title">Уведомления</string>
+    <string name="perm_notifications_body">Нужны для экрана звонка и кнопок управления</string>
+    <string name="perm_fsi_title">Полноэкранные уведомления</string>
+    <string name="perm_fsi_body">Чтобы экран звонка появился на заблокированном экране</string>
+    <string name="open_settings">Открыть настройки</string>
+    <string name="grant">Разрешить</string>
+    <string name="dismiss">Позже</string>
+
+    <!-- 4.2 Редактор -->
+    <string name="editor_new">Новый будильник</string>
+    <string name="editor_edit">Изменить будильник</string>
+    <string name="sound_section">ЗВУК</string>
+    <string name="sound_radio">Любимое радио</string>
+    <string name="sound_local">Мягкий сигнал</string>
+    <string name="preview_listen">Прослушать</string>
+    <string name="stop_preview">Остановить</string>
+    <string name="ramp_section">ПЛАВНОЕ ПРОБУЖДЕНИЕ</string>
+    <string name="ramp_on">Время нарастания</string>
+    <string name="ramp_off_value">Сразу</string>
+    <string name="ramp_custom">Своё значение</string>
+    <string name="target_volume">Конечная громкость</string>
+    <string name="starts_quiet">Начинается тихо · %1$d%% → %2$d%%</string>
+    <string name="advanced_sound">Настроить звук подробнее</string>
+    <string name="advanced_params">Дополнительные параметры</string>
+    <string name="save_alarm">Сохранить будильник</string>
+    <string name="label">Название</string>
+    <string name="initial_volume">Начальная громкость</string>
+    <string name="curve_gentle">Плавная</string>
+    <string name="curve_linear">Линейная</string>
+    <string name="curve_smooth">Сглаженная</string>
+    <string name="demo_10s">Демонстрация 10 секунд</string>
+    <string name="snooze_minutes">Отложить на, мин</string>
+    <string name="autostop_minutes">Автостоп, мин</string>
+    <string name="vibration">Вибрация</string>
+    <string name="fallback_sound">Резервный сигнал</string>
+    <string name="fallback_required">Резерв нельзя отключить</string>
+    <string name="autostop_too_short">Автостоп слишком короткий: нужен минимум %1$d мин при нарастании %2$s. Увеличить до %1$d мин?</string>
+    <string name="start_zero_warning">Громкость начнётся с 0%% — первые минуты будет тишина. Продолжить?</string>
+    <string name="back_unsaved_title">Не сохранять изменения?</string>
+    <string name="back_save">Сохранить</string>
+    <string name="back_discard">Не сохранять</string>
+    <string name="back_continue">Продолжить редактирование</string>
+    <string name="error_start_gt_target">Начальная громкость не может быть больше конечной</string>
+    <string name="saved_draft_off">Будильник сохранён выключенным: разрешения не выданы</string>
+    <string name="minutes_short">%1$d мин</string>
+    <string name="seconds_short">%1$d с</string>
+    <string name="hours_short">%1$d ч %2$d мин</string>
+
+    <!-- 4.3 Радио -->
+    <string name="radio_pick_title">Выбрать радио</string>
+    <string name="radio_browse_title">Радио</string>
+    <string name="search_hint">Поиск станции…</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_favorites">Избранное</string>
+    <string name="filter_mine">Мои</string>
+    <string name="country_all">Страна: Все</string>
+    <string name="genre_all">Жанр: Все</string>
+    <string name="pick_this_station">Выбрать эту станцию</string>
+    <string name="add_custom_station">Своя станция</string>
+    <string name="custom_name">Название</string>
+    <string name="custom_url">Прямая HTTPS-ссылка на аудио</string>
+    <string name="custom_check">Проверить</string>
+    <string name="custom_save">Сохранить</string>
+    <string name="check_ok">Воспроизводится</string>
+    <string name="check_fail">Не удалось подключиться</string>
+    <string name="custom_unchecked_warning">Ссылка не проверена — сохраняется с обязательным резервным сигналом</string>
+    <string name="http_blocked">Незащищённое подключение не поддерживается (только HTTPS)</string>
+    <string name="nothing_found">Ничего не найдено</string>
+    <string name="offline_cache">Показан локальный кэш — нет сети</string>
+    <string name="retry">Повторить</string>
+    <string name="connecting">Подключение…</string>
+    <string name="on_air">В эфире</string>
+    <string name="radio_error">Ошибка</string>
+
+    <!-- 4.5 Экран звонка -->
+    <string name="good_morning">Доброе утро</string>
+    <string name="btn_snooze">Отложить на %1$d минут</string>
+    <string name="btn_stop">Выключить</string>
+    <string name="btn_snooze_all">Отложить все</string>
+    <string name="btn_stop_all">Выключить все</string>
+    <string name="autostop_in">Автовыключение через %1$s</string>
+    <string name="state_connecting_radio">Мягкий сигнал · подключаем радио</string>
+    <string name="state_radio_playing">Радио играет</string>
+    <string name="state_radio_unavailable">Радио недоступно — резервный сигнал</string>
+    <string name="state_radio_silence">Радио передаёт тишину — резервный сигнал</string>
+    <string name="state_interrupted">Звук прерван системой</string>
+    <string name="state_local_playing">Мягкий сигнал</string>
+    <string name="volume_line">Громкость %1$d%% · ↑ %2$s</string>
+    <string name="combined_alarms">Одновременные будильники: %1$s</string>
+
+    <!-- 4.6 Настройки -->
+    <string name="settings_appearance">Внешний вид</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="settings_defaults">По умолчанию</string>
+    <string name="settings_reliability">Надёжность</string>
+    <string name="run_test_alarm">Проверить будильник через 1 минуту</string>
+    <string name="cancel_test_alarm">Отменить проверку</string>
+    <string name="test_profile_note">Тест: 10%% → 30%% за 15 с, автостоп 30 с, без snooze. Настройки настоящего будильника не изменяются.</string>
+    <string name="test_running">Проверка запущена</string>
+    <string name="test_result_delivery">Доставка события: %1$s</string>
+    <string name="test_result_audio">Старт звука: %1$s</string>
+    <string name="test_result_source">Источник: %1$s</string>
+    <string name="settings_about">О приложении</string>
+    <string name="privacy_notice">Будильники хранятся только на устройстве. Каталог радиостанций (Radio Browser) видит IP устройства и имя приложения. Аналитики нет.</string>
+    <string name="copy_diagnostics">Скопировать диагностику</string>
+    <string name="about_version">Версия %1$s</string>
+
+    <!-- Прочее -->
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="unknown_state">Состояние неизвестно</string>
+    <string name="diag_copied">Диагностика скопирована (без URL и секретов)</string>
+</resources>

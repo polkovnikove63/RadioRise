@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Иконка «Восходящее солнце и радиоволны»: оранжевый полукруг солнца поднимается
+  над горизонтом, вместо лучей — концентрические радиодуги. Фон — @color/dark_background
+  (чёрный AMOLED). Тот же акцент, что FabAccent в Theme.kt (0xFFFF9800).
+  Adaptive icon 108dp: вся графика внутри safe zone r≈33 от центра (54,54).
+  Файл также используется как small icon уведомлений (силуэт по alpha).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Солнце: полукруг (верхняя половина диска) на горизонте. -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M44,66 a10,10 0 0,1 20,0 z" />
+
+    <!-- Горизонт. -->
+    <path
+        android:strokeColor="#FF9800"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M34,66 L74,66" />
+
+    <!-- Радиоволны: дуги с гашением по мере удаления (вместо лучей). -->
+    <path
+        android:strokeColor="#FF9800"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M39,66 A15,15 0 0,1 69,66" />
+    <path
+        android:strokeColor="#A6FF9800"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M32,66 A22,22 0 0,1 76,66" />
+    <path
+        android:strokeColor="#59FF9800"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M26,66 A28,28 0 0,1 82,66" />
+</vector>
