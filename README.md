@@ -43,7 +43,15 @@ cp app/keystore.properties.example app/keystore.properties
 
 Файлы `app/release.jks` и `app/keystore.properties` в git не попадают.
 
-## Установка на телефон
+## Скачать APK
+
+Готовые сборки — на вкладке [Releases](https://github.com/polkovnikove63/RadioRise/releases)  
+(файл вида `RadioRise-0.2.0-alpha.apk`, ~4 MB).
+
+Репозиторий сейчас **private**: скачать могут только ты и те, кому дан доступ. Когда сделаешь public — ссылка заработает для всех.
+
+На телефоне: скачал → «Установить неизвестные приложения» для браузера/Telegram → установить.  
+Параллельно держи системный будильник.
 
 ```bash
 adb install -r app/build/outputs/apk/release/app-release.apk
